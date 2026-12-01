@@ -34,6 +34,7 @@
             border-bottom: 1px solid var(--border-color);
             padding: 20px 0;
             background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
             z-index: 10;
@@ -51,6 +52,12 @@
             color: var(--accent);
             text-decoration: none;
         }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
@@ -58,8 +65,38 @@
             font-size: 0.95rem;
             transition: color 0.2s;
         }
+        .nav-links a:first-child {
+            margin-left: 0;
+        }
         .nav-links a:hover {
             color: var(--text-main);
+        }
+        /* Плашка выбора языка */
+        .lang-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            color: var(--text-main);
+        }
+        .lang-btn.active {
+            background-color: var(--accent);
+            color: #0f172a;
         }
         .hero {
             text-align: center;
@@ -85,6 +122,8 @@
             border-radius: 8px;
             text-decoration: none;
             transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
         }
         .btn:hover {
             background-color: var(--accent-hover);
@@ -177,6 +216,12 @@
         .legal-box p {
             margin-bottom: 10px;
         }
+        .legal-box ol {
+            padding-left: 20px;
+        }
+        .legal-box li {
+            margin-bottom: 10px;
+        }
         footer {
             border-top: 1px solid var(--border-color);
             padding: 40px 0;
@@ -193,6 +238,15 @@
             color: var(--text-main);
             margin-bottom: 10px;
         }
+        .footer-grid a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .footer-grid a:hover {
+            color: var(--accent);
+        }
     </style>
 </head>
 <body>
@@ -200,112 +254,120 @@
 <header>
     <div class="container nav">
         <a href="#" class="logo">VPNone</a>
-        <nav class="nav-links">
-            <a href="#features">О сервисе</a>
-            <a href="#pricing">Тарифы</a>
-            <a href="#offer">Публичная оферта</a>
-            <a href="#refund">Условия возврата</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="#features" data-i18n="nav_about">О сервисе</a>
+                <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
+                <a href="#offer" data-i18n="nav_offer">Публичная оферта</a>
+                <a href="#refund" data-i18n="nav_refund">Условия возврата</a>
+                <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+            </nav>
+            <div class="lang-badge" role="group" aria-label="Language switch">
+                <button type="button" class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+                <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+            </div>
+        </div>
     </div>
 </header>
 
 <main class="container">
     <div class="hero">
-        <h1>Защищенное сетевое соединение с VPNone</h1>
-        <p>Программное обеспечение и облачная инфраструктура для криптографического шифрования интернет-трафика, защиты персональных данных в публичных Wi-Fi сетях и стабильного подключения к удаленным серверам.</p>
-        <a href="#pricing" class="btn">Выбрать тариф</a>
+        <h1 data-i18n="hero_title">Защищенное сетевое соединение с VPNone</h1>
+        <p data-i18n="hero_desc">Программное обеспечение и облачная инфраструктура для криптографического шифрования интернет-трафика, защиты персональных данных в публичных Wi-Fi сетях и стабильного подключения к удаленным серверам.</p>
+        <a href="#pricing" class="btn" data-i18n="hero_btn">Выбрать тариф</a>
     </div>
 
     <section id="features">
-        <h2>Возможности программного обеспечения</h2>
+        <h2 data-i18n="feat_title">Возможности программного обеспечения</h2>
         <div class="features-grid">
             <div class="card">
-                <h3>Современное шифрование</h3>
-                <p>Использование актуальных криптографических протоколов защищает передаваемые данные от перехвата в открытых беспроводных сетях.</p>
+                <h3 data-i18n="f1_title">Современное шифрование</h3>
+                <p data-i18n="f1_desc">Использование актуальных криптографических протоколов защищает передаваемые данные от перехвата в открытых беспроводных сетях.</p>
             </div>
             <div class="card">
-                <h3>Высокая пропускная способность</h3>
-                <p>Оптимизированная маршрутизация и выделенные серверные узлы обеспечивают минимальные задержки и стабильную скорость передачи данных.</p>
+                <h3 data-i18n="f2_title">Высокая пропускная способность</h3>
+                <p data-i18n="f2_desc">Оптимизированная маршрутизация и выделенные серверные узлы обеспечивают минимальные задержки и стабильную скорость передачи данных.</p>
             </div>
             <div class="card">
-                <h3>Автоматические обновления</h3>
-                <p>Встроенный модуль обновления поддерживает актуальность конфигураций и безопасность клиентского приложения для Android.</p>
+                <h3 data-i18n="f3_title">Автоматические обновления</h3>
+                <p data-i18n="f3_desc">Встроенный модуль обновления поддерживает актуальность конфигураций и безопасность клиентского приложения для Android.</p>
             </div>
         </div>
     </section>
 
     <section id="pricing">
-        <h2>Тарифы на доступ к сервису</h2>
+        <h2 data-i18n="pricing_title">Тарифы на доступ к сервису</h2>
         <div class="pricing-grid">
             <div class="price-card">
                 <div>
-                    <div class="price-title">Базовый (Тестовый)</div>
+                    <div class="price-title" data-i18n="t1_title">Базовый (Тестовый)</div>
                     <div class="price-amount">0 ₽</div>
                     <ul class="price-features">
-                        <li>Ознакомительный доступ к базовым узлам</li>
-                        <li>Стандартная скорость соединения</li>
-                        <li>Поддержка 1 устройства</li>
+                        <li data-i18n="t1_f1">Ознакомительный доступ к базовым узлам</li>
+                        <li data-i18n="t1_f2">Стандартная скорость соединения</li>
+                        <li data-i18n="t1_f3">Поддержка 1 устройства</li>
                     </ul>
                 </div>
-                <a href="#offer" class="btn">Условия доступа</a>
+                <a href="#offer" class="btn" data-i18n="t1_btn">Условия доступа</a>
             </div>
 
             <div class="price-card featured">
                 <div>
-                    <div class="price-title">Подписка на 1 месяц</div>
+                    <div class="price-title" data-i18n="t2_title">Подписка на 1 месяц</div>
                     <div class="price-amount">199 ₽</div>
                     <ul class="price-features">
-                        <li>Полный доступ ко всем серверным узлам</li>
-                        <li>Максимальная пропускная способность</li>
-                        <li>Приоритетная техническая поддержка</li>
+                        <li data-i18n="t2_f1">Полный доступ ко всем серверным узлам</li>
+                        <li data-i18n="t2_f2">Максимальная пропускная способность</li>
+                        <li data-i18n="t2_f3">Приоритетная техническая поддержка</li>
                     </ul>
                 </div>
-                <a href="#offer" class="btn">Оформить доступ</a>
+                <a href="#contacts" class="btn" data-i18n="t_buy">Оформить доступ</a>
             </div>
 
             <div class="price-card">
                 <div>
-                    <div class="price-title">Подписка на 3 месяца</div>
+                    <div class="price-title" data-i18n="t3_title">Подписка на 3 месяца</div>
                     <div class="price-amount">499 ₽</div>
                     <ul class="price-features">
-                        <li>Полный доступ ко всем серверным узлам на 90 дней</li>
-                        <li>Максимальная пропускная способность</li>
-                        <li>Приоритетная техническая поддержка</li>
+                        <li data-i18n="t3_f1">Полный доступ ко всем серверным узлам на 90 дней</li>
+                        <li data-i18n="t3_f2">Максимальная пропускная способность</li>
+                        <li data-i18n="t3_f3">Приоритетная техническая поддержка</li>
                     </ul>
                 </div>
-                <a href="#offer" class="btn">Оформить доступ</a>
+                <a href="#contacts" class="btn" data-i18n="t_buy">Оформить доступ</a>
             </div>
         </div>
     </section>
 
     <section id="offer">
-        <h2>Публичная оферта на оказание услуг</h2>
+        <h2 data-i18n="offer_title">Публичная оферта на оказание услуг</h2>
         <div class="legal-box">
-            <h3>1. Общие положения</h3>
-            <p>Настоящий документ является официальным предложением (публичной офертой) плательщика налога на профессиональный доход (самозанятого) <strong>Коваля Сергея Васильевича</strong> (ИНН: <strong>860322822220</strong>), именуемого в дальнейшем «Исполнитель», заключить договор на предоставление удаленного доступа к программному обеспечению и серверной инфраструктуре «VPNone» на изложенных ниже условиях.</p>
-            <p>Акцептом (принятием) настоящей оферты является осуществление Заказчиком оплаты выбранного тарифного плана.</p>
+            <h3 data-i18n="offer_h1">1. Общие положения</h3>
+            <p data-i18n="offer_p1_1">Настоящий документ является официальным предложением (публичной офертой) плательщика налога на профессиональный доход (самозанятого) <strong>Коваля Сергея Васильевича</strong> (ИНН: <strong>860322822220</strong>), именуемого в дальнейшем «Исполнитель», заключить договор на предоставление удаленного доступа к программному обеспечению и серверной инфраструктуре «VPNone» на изложенных ниже условиях.</p>
+            <p data-i18n="offer_p1_2">Акцептом (принятием) настоящей оферты является осуществление Заказчиком оплаты выбранного тарифного плана.</p>
 
-            <h3>2. Предмет договора и порядок предоставления услуг</h3>
-            <p>2.1. Исполнитель обязуется предоставить Заказчику неисключительное право доступа к программно-аппаратному комплексу «VPNone» (далее — «Сервис») для организации защищенного шифрованного канала связи на срок, соответствующий оплаченному тарифу.</p>
-            <p>2.2. Услуга предоставляется в электронном виде. Активация доступа (выдача конфигурационного ключа или активация учетной записи в приложении) производится автоматически в течение 5 (пяти) минут с момента подтверждения успешной оплаты платежным агрегатором, но не позднее 24 часов при проведении технических работ.</p>
-            <p>2.3. После совершения оплаты Исполнитель формирует и направляет Заказчику электронный чек в соответствии с Федеральным законом № 422-ФЗ через приложение «Мой налог».</p>
+            <h3 data-i18n="offer_h2">2. Предмет договора и порядок предоставления услуг</h3>
+            <p data-i18n="offer_p2_1">2.1. Исполнитель обязуется предоставить Заказчику неисключительное право доступа к программно-аппаратному комплексу «VPNone» (далее — «Сервис») для организации защищенного шифрованного канала связи на срок, соответствующий оплаченному тарифу.</p>
+            <p data-i18n="offer_p2_2">2.2. Услуга предоставляется в электронном виде. Активация доступа (выдача конфигурационного ключа или активация учетной записи в приложении) производится автоматически в течение 5 (пяти) минут с момента подтверждения успешной оплаты платежным агрегатором, но не позднее 24 часов при проведении технических работ.</p>
+            <p data-i18n="offer_p2_3">2.3. После совершения оплаты Исполнитель формирует и направляет Заказчику электронный чек в соответствии с Федеральным законом № 422-ФЗ через приложение «Мой налог».</p>
 
-            <h3>3. Права и обязанности сторон</h3>
-            <p>3.1. Заказчик обязуется использовать Сервис исключительно в законных целях и соблюдать законодательство Российской Федерации.</p>
-            <p>3.2. Исполнитель обеспечивает круглосуточную работоспособность серверной инфраструктуры, за исключением времени проведения плановых профилактических работ.</p>
+            <h3 data-i18n="offer_h3">3. Права и обязанности сторон</h3>
+            <p data-i18n="offer_p3_1">3.1. Заказчик обязуется использовать Сервис исключительно в законных целях и соблюдать законодательство Российской Федерации.</p>
+            <p data-i18n="offer_p3_2">3.2. Исполнитель обеспечивает круглосуточную работоспособность серверной инфраструктуры, за исключением времени проведения плановых профилактических работ.</p>
         </div>
     </section>
 
     <section id="refund">
-        <h2>Процедура возврата средств и отказа от покупки</h2>
+        <h2 data-i18n="refund_title">Процедура возврата средств и отказа от покупки</h2>
         <div class="legal-box">
-            <h3>Условия и порядок возврата</h3>
-            <p>1. Заказчик вправе отказаться от исполнения договора и запросить возврат денежных средств до момента фактической активации доступа к Сервису в полном объеме.</p>
-            <p>2. В случае отказа от подписки после активации доступа возврат осуществляется за неиспользованный период оказания услуг (пропорционально количеству полных оставшихся дней подписки) за вычетом фактически понесенных Исполнителем расходов (комиссий платежных систем).</p>
-            <p>3. Если доступ к Сервису не был предоставлен по вине Исполнителя в течение 24 часов с момента оплаты, Заказчику возвращается 100% оплаченной суммы.</p>
-            <p>4. Для оформления возврата Заказчику необходимо направить обращение на адрес электронной почты службы поддержки: <strong>novasooo@mail.ru</strong>, указав дату и время платежа, сумму, идентификатор транзакции и причину возврата.</p>
-            <p>5. Срок рассмотрения заявки на возврат составляет до 3 (трех) рабочих дней. Возврат денежных средств осуществляется тем же способом, которым была произведена оплата, в срок от 3 до 10 рабочих дней в зависимости от регламента банка Заказчика.</p>
+            <h3 data-i18n="refund_h1">Условия и порядок возврата</h3>
+            <ol>
+                <li data-i18n="refund_li1">Заказчик вправе отказаться от исполнения договора и запросить возврат денежных средств до момента фактической активации доступа к Сервису в полном объеме.</li>
+                <li data-i18n="refund_li2">В случае отказа от подписки после активации доступа возврат осуществляется за неиспользованный период оказания услуг (пропорционально количеству полных оставшихся дней подписки) за вычетом фактически понесенных Исполнителем расходов (комиссий платежных систем).</li>
+                <li data-i18n="refund_li3">Если доступ к Сервису не был предоставлен по вине Исполнителя в течение 24 часов с момента оплаты, Заказчику возвращается 100% оплаченной суммы.</li>
+                <li data-i18n="refund_li4">Для оформления возврата Заказчику необходимо направить обращение на адрес электронной почты службы поддержки: <strong>novasooo@mail.ru</strong>, указав дату и время платежа, сумму, идентификатор транзакции и причину возврата.</li>
+                <li data-i18n="refund_li5">Срок рассмотрения заявки на возврат составляет до 3 (трех) рабочих дней. Возврат денежных средств осуществляется тем же способом, которым была произведена оплата, в срок от 3 до 10 рабочих дней в зависимости от регламента банка Заказчика.</li>
+            </ol>
         </div>
     </section>
 </main>
@@ -313,23 +375,164 @@
 <footer id="contacts">
     <div class="container footer-grid">
         <div>
-            <h4>Реквизиты Исполнителя</h4>
-            <p>Самозанятый (плательщик НПД):</p>
-            <p>Коваль Сергей Васильевич</p>
-            <p>ИНН: 860322822220</p>
+            <h4 data-i18n="foot_req_title">Реквизиты Исполнителя</h4>
+            <p data-i18n="foot_req_self">Самозанятый (плательщик НПД):</p>
+            <p data-i18n="foot_req_name">Коваль Сергей Васильевич</p>
+            <p data-i18n="foot_req_inn">ИНН: 860322822220</p>
         </div>
         <div>
-            <h4>Техническая поддержка</h4>
-            <p>Email: <a href="mailto:novasooo@mail.ru" style="color: var(--accent);">novasooo@mail.ru</a></p>
-            <p>Время работы поддержки: ежедневно с 10:00 до 22:00 (МСК)</p>
+            <h4 data-i18n="foot_sup_title">Техническая поддержка</h4>
+            <p>Email: novasooo@mail.ru</p>
+            <p data-i18n="foot_sup_time">Время работы поддержки: ежедневно с 10:00 до 22:00 (МСК)</p>
         </div>
         <div>
-            <h4>Документы</h4>
-            <p><a href="#offer" style="color: var(--text-muted);">Публичная оферта</a></p>
-            <p><a href="#refund" style="color: var(--text-muted);">Политика возврата</a></p>
+            <h4 data-i18n="foot_doc_title">Документы</h4>
+            <a href="#offer" data-i18n="nav_offer">Публичная оферта</a>
+            <a href="#refund" data-i18n="foot_doc_refund">Политика возврата</a>
         </div>
     </div>
 </footer>
+
+<script>
+    const translations = {
+        ru: {
+            page_title: "VPNone — Программное обеспечение для защиты интернет-соединения",
+            nav_about: "О сервисе",
+            nav_pricing: "Тарифы",
+            nav_offer: "Публичная оферта",
+            nav_refund: "Условия возврата",
+            nav_contacts: "Контакты",
+            hero_title: "Защищенное сетевое соединение с VPNone",
+            hero_desc: "Программное обеспечение и облачная инфраструктура для криптографического шифрования интернет-трафика, защиты персональных данных в публичных Wi-Fi сетях и стабильного подключения к удаленным серверам.",
+            hero_btn: "Выбрать тариф",
+            feat_title: "Возможности программного обеспечения",
+            f1_title: "Современное шифрование",
+            f1_desc: "Использование актуальных криптографических протоколов защищает передаваемые данные от перехвата в открытых беспроводных сетях.",
+            f2_title: "Высокая пропускная способность",
+            f2_desc: "Оптимизированная маршрутизация и выделенные серверные узлы обеспечивают минимальные задержки и стабильную скорость передачи данных.",
+            f3_title: "Автоматические обновления",
+            f3_desc: "Встроенный модуль обновления поддерживает актуальность конфигураций и безопасность клиентского приложения для Android.",
+            pricing_title: "Тарифы на доступ к сервису",
+            t1_title: "Базовый (Тестовый)",
+            t1_f1: "Ознакомительный доступ к базовым узлам",
+            t1_f2: "Стандартная скорость соединения",
+            t1_f3: "Поддержка 1 устройства",
+            t1_btn: "Условия доступа",
+            t2_title: "Подписка на 1 месяц",
+            t2_f1: "Полный доступ ко всем серверным узлам",
+            t2_f2: "Максимальная пропускная способность",
+            t2_f3: "Приоритетная техническая поддержка",
+            t3_title: "Подписка на 3 месяца",
+            t3_f1: "Полный доступ ко всем серверным узлам на 90 дней",
+            t3_f2: "Максимальная пропускная способность",
+            t3_f3: "Приоритетная техническая поддержка",
+            t_buy: "Оформить доступ",
+            offer_title: "Публичная оферта на оказание услуг",
+            offer_h1: "1. Общие положения",
+            offer_p1_1: "Настоящий документ является официальным предложением (публичной офертой) плательщика налога на профессиональный доход (самозанятого) <strong>Коваля Сергея Васильевича</strong> (ИНН: <strong>860322822220</strong>), именуемого в дальнейшем «Исполнитель», заключить договор на предоставление удаленного доступа к программному обеспечению и серверной инфраструктуре «VPNone» на изложенных ниже условиях.",
+            offer_p1_2: "Акцептом (принятием) настоящей оферты является осуществление Заказчиком оплаты выбранного тарифного плана.",
+            offer_h2: "2. Предмет договора и порядок предоставления услуг",
+            offer_p2_1: "2.1. Исполнитель обязуется предоставить Заказчику неисключительное право доступа к программно-аппаратному комплексу «VPNone» (далее — «Сервис») для организации защищенного шифрованного канала связи на срок, соответствующий оплаченному тарифу.",
+            offer_p2_2: "2.2. Услуга предоставляется в электронном виде. Активация доступа (выдача конфигурационного ключа или активация учетной записи в приложении) производится автоматически в течение 5 (пяти) минут с момента подтверждения успешной оплаты платежным агрегатором, но не позднее 24 часов при проведении технических работ.",
+            offer_p2_3: "2.3. После совершения оплаты Исполнитель формирует и направляет Заказчику электронный чек в соответствии с Федеральным законом № 422-ФЗ через приложение «Мой налог».",
+            offer_h3: "3. Права и обязанности сторон",
+            offer_p3_1: "3.1. Заказчик обязуется использовать Сервис исключительно в законных целях и соблюдать законодательство Российской Федерации.",
+            offer_p3_2: "3.2. Исполнитель обеспечивает круглосуточную работоспособность серверной инфраструктуры, за исключением времени проведения плановых профилактических работ.",
+            refund_title: "Процедура возврата средств и отказа от покупки",
+            refund_h1: "Условия и порядок возврата",
+            refund_li1: "Заказчик вправе отказаться от исполнения договора и запросить возврат денежных средств до момента фактической активации доступа к Сервису в полном объеме.",
+            refund_li2: "В случае отказа от подписки после активации доступа возврат осуществляется за неиспользованный период оказания услуг (пропорционально количеству полных оставшихся дней подписки) за вычетом фактически понесенных Исполнителем расходов (комиссий платежных систем).",
+            refund_li3: "Если доступ к Сервису не был предоставлен по вине Исполнителя в течение 24 часов с момента оплаты, Заказчику возвращается 100% оплаченной суммы.",
+            refund_li4: "Для оформления возврата Заказчику необходимо направить обращение на адрес электронной почты службы поддержки: <strong>novasooo@mail.ru</strong>, указав дату и время платежа, сумму, идентификатор транзакции и причину возврата.",
+            refund_li5: "Срок рассмотрения заявки на возврат составляет до 3 (трех) рабочих дней. Возврат денежных средств осуществляется тем же способом, которым была произведена оплата, в срок от 3 до 10 рабочих дней в зависимости от регламента банка Заказчика.",
+            foot_req_title: "Реквизиты Исполнителя",
+            foot_req_self: "Самозанятый (плательщик НПД):",
+            foot_req_name: "Коваль Сергей Васильевич",
+            foot_req_inn: "ИНН: 860322822220",
+            foot_sup_title: "Техническая поддержка",
+            foot_sup_time: "Время работы поддержки: ежедневно с 10:00 до 22:00 (МСК)",
+            foot_doc_title: "Документы",
+            foot_doc_refund: "Политика возврата"
+        },
+        en: {
+            page_title: "VPNone — Software for Internet Connection Protection",
+            nav_about: "About",
+            nav_pricing: "Pricing",
+            nav_offer: "Public Offer",
+            nav_refund: "Refund Policy",
+            nav_contacts: "Contacts",
+            hero_title: "Secure Network Connection with VPNone",
+            hero_desc: "Software and cloud infrastructure for cryptographic encryption of internet traffic, personal data protection in public Wi-Fi networks, and stable connection to remote servers.",
+            hero_btn: "Choose a plan",
+            feat_title: "Software Features",
+            f1_title: "Modern Encryption",
+            f1_desc: "Up-to-date cryptographic protocols protect transmitted data from interception in open wireless networks.",
+            f2_title: "High Bandwidth",
+            f2_desc: "Optimized routing and dedicated server nodes ensure minimal latency and stable data transfer speeds.",
+            f3_title: "Automatic Updates",
+            f3_desc: "A built-in update module keeps configurations up to date and maintains the security of the Android client app.",
+            pricing_title: "Service Access Plans",
+            t1_title: "Basic (Trial)",
+            t1_f1: "Trial access to basic nodes",
+            t1_f2: "Standard connection speed",
+            t1_f3: "1 device support",
+            t1_btn: "Access terms",
+            t2_title: "1-Month Subscription",
+            t2_f1: "Full access to all server nodes",
+            t2_f2: "Maximum bandwidth",
+            t2_f3: "Priority technical support",
+            t3_title: "3-Month Subscription",
+            t3_f1: "Full access to all server nodes for 90 days",
+            t3_f2: "Maximum bandwidth",
+            t3_f3: "Priority technical support",
+            t_buy: "Get Access",
+            offer_title: "Public Offer for Services",
+            offer_h1: "1. General Provisions",
+            offer_p1_1: "This document is an official proposal (public offer) by self-employed professional income taxpayer <strong>Sergey Vasilyevich Koval</strong> (TIN: <strong>860322822220</strong>), hereinafter referred to as the \"Contractor\", to conclude an agreement for remote access to the \"VPNone\" software and server infrastructure under the terms set out below.",
+            offer_p1_2: "Acceptance of this offer is constituted by the Customer's payment for the selected tariff plan.",
+            offer_h2: "2. Subject of the Agreement and Service Procedure",
+            offer_p2_1: "2.1. The Contractor undertakes to grant the Customer a non-exclusive right of access to the \"VPNone\" hardware and software complex (hereinafter — the \"Service\") to establish a secure encrypted communication channel for the paid subscription period.",
+            offer_p2_2: "2.2. The service is provided electronically. Access activation (issuance of a configuration key or account activation in the app) is performed automatically within 5 (five) minutes upon payment confirmation by the payment aggregator, and no later than 24 hours during technical maintenance.",
+            offer_p2_3: "2.3. Upon payment, the Contractor generates and sends an electronic receipt to the Customer in accordance with Federal Law No. 422-FZ via the \"My Tax\" application.",
+            offer_h3: "3. Rights and Obligations of the Parties",
+            offer_p3_1: "3.1. The Customer undertakes to use the Service exclusively for lawful purposes and comply with the legislation of the Russian Federation.",
+            offer_p3_2: "3.2. The Contractor ensures 24/7 operability of the server infrastructure, except during scheduled preventive maintenance.",
+            refund_title: "Refund and Cancellation Procedure",
+            refund_h1: "Terms and Order of Refund",
+            refund_li1: "The Customer has the right to cancel the agreement and request a full refund prior to the actual activation of access to the Service.",
+            refund_li2: "In case of subscription cancellation after access activation, a refund is issued for the unused service period (proportional to the number of full remaining subscription days), less actual expenses incurred by the Contractor (payment system fees).",
+            refund_li3: "If access to the Service was not provided due to the Contractor's fault within 24 hours from the moment of payment, 100% of the paid amount is refunded to the Customer.",
+            refund_li4: "To request a refund, the Customer must send an inquiry to the support email: <strong>novasooo@mail.ru</strong>, specifying the payment date and time, amount, transaction ID, and reason for the refund.",
+            refund_li5: "Refund requests are reviewed within 3 (three) business days. Funds are returned using the original payment method within 3 to 10 business days, depending on the Customer's bank regulations.",
+            foot_req_title: "Contractor Details",
+            foot_req_self: "Self-employed (PIT payer):",
+            foot_req_name: "Sergey Vasilyevich Koval",
+            foot_req_inn: "TIN: 860322822220",
+            foot_sup_title: "Technical Support",
+            foot_sup_time: "Support hours: daily from 10:00 to 22:00 (MSK)",
+            foot_doc_title: "Documents",
+            foot_doc_refund: "Refund Policy"
+        }
+    };
+
+    function setLang(lang) {
+        const dict = translations[lang];
+        if (!dict) return;
+
+        document.documentElement.lang = lang;
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) {
+                el.innerHTML = dict[key];
+            }
+        });
+
+        document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+</script>
 
 </body>
 </html>
