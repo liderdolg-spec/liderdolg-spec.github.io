@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPNone — Программное обеспечение для защиты интернет-соединения</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border-color: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            background: rgba(15, 23, 42, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+        .hero {
+            text-align: center;
+            padding: 70px 0 50px;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .hero p {
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #0f172a;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+        section {
+            padding: 50px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+        .price-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .price-card.featured {
+            border-color: var(--accent);
+        }
+        .price-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .price-amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .price-features {
+            list-style: none;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .price-features li {
+            margin-bottom: 8px;
+        }
+        .legal-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+        .legal-box h3 {
+            color: var(--text-main);
+            margin: 20px 0 10px;
+            font-size: 1.15rem;
+        }
+        .legal-box h3:first-child {
+            margin-top: 0;
+        }
+        .legal-box p {
+            margin-bottom: 10px;
+        }
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .footer-grid h4 {
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">VPNone</a>
+        <nav class="nav-links">
+            <a href="#features">О сервисе</a>
+            <a href="#pricing">Тарифы</a>
+            <a href="#offer">Публичная оферта</a>
+            <a href="#refund">Условия возврата</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="hero">
+        <h1>Защищенное сетевое соединение с VPNone</h1>
+        <p>Программное обеспечение и облачная инфраструктура для криптографического шифрования интернет-трафика, защиты персональных данных в публичных Wi-Fi сетях и стабильного подключения к удаленным серверам.</p>
+        <a href="#pricing" class="btn">Выбрать тариф</a>
+    </div>
+
+    <section id="features">
+        <h2>Возможности программного обеспечения</h2>
+        <div class="features-grid">
+            <div class="card">
+                <h3>Современное шифрование</h3>
+                <p>Использование актуальных криптографических протоколов защищает передаваемые данные от перехвата в открытых беспроводных сетях.</p>
+            </div>
+            <div class="card">
+                <h3>Высокая пропускная способность</h3>
+                <p>Оптимизированная маршрутизация и выделенные серверные узлы обеспечивают минимальные задержки и стабильную скорость передачи данных.</p>
+            </div>
+            <div class="card">
+                <h3>Автоматические обновления</h3>
+                <p>Встроенный модуль обновления поддерживает актуальность конфигураций и безопасность клиентского приложения для Android.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Тарифы на доступ к сервису</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div>
+                    <div class="price-title">Базовый (Тестовый)</div>
+                    <div class="price-amount">0 ₽</div>
+                    <ul class="price-features">
+                        <li>Ознакомительный доступ к базовым узлам</li>
+                        <li>Стандартная скорость соединения</li>
+                        <li>Поддержка 1 устройства</li>
+                    </ul>
+                </div>
+                <a href="#offer" class="btn">Условия доступа</a>
+            </div>
+
+            <div class="price-card featured">
+                <div>
+                    <div class="price-title">Подписка на 1 месяц</div>
+                    <div class="price-amount">199 ₽</div>
+                    <ul class="price-features">
+                        <li>Полный доступ ко всем серверным узлам</li>
+                        <li>Максимальная пропускная способность</li>
+                        <li>Приоритетная техническая поддержка</li>
+                    </ul>
+                </div>
+                <a href="#offer" class="btn">Оформить доступ</a>
+            </div>
+
+            <div class="price-card">
+                <div>
+                    <div class="price-title">Подписка на 3 месяца</div>
+                    <div class="price-amount">499 ₽</div>
+                    <ul class="price-features">
+                        <li>Полный доступ ко всем серверным узлам на 90 дней</li>
+                        <li>Максимальная пропускная способность</li>
+                        <li>Приоритетная техническая поддержка</li>
+                    </ul>
+                </div>
+                <a href="#offer" class="btn">Оформить доступ</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="offer">
+        <h2>Публичная оферта на оказание услуг</h2>
+        <div class="legal-box">
+            <h3>1. Общие положения</h3>
+            <p>Настоящий документ является официальным предложением (публичной офертой) плательщика налога на профессиональный доход (самозанятого) <strong>Коваля Сергея Васильевича</strong> (ИНН: <strong>860322822220</strong>), именуемого в дальнейшем «Исполнитель», заключить договор на предоставление удаленного доступа к программному обеспечению и серверной инфраструктуре «VPNone» на изложенных ниже условиях.</p>
+            <p>Акцептом (принятием) настоящей оферты является осуществление Заказчиком оплаты выбранного тарифного плана.</p>
+
+            <h3>2. Предмет договора и порядок предоставления услуг</h3>
+            <p>2.1. Исполнитель обязуется предоставить Заказчику неисключительное право доступа к программно-аппаратному комплексу «VPNone» (далее — «Сервис») для организации защищенного шифрованного канала связи на срок, соответствующий оплаченному тарифу.</p>
+            <p>2.2. Услуга предоставляется в электронном виде. Активация доступа (выдача конфигурационного ключа или активация учетной записи в приложении) производится автоматически в течение 5 (пяти) минут с момента подтверждения успешной оплаты платежным агрегатором, но не позднее 24 часов при проведении технических работ.</p>
+            <p>2.3. После совершения оплаты Исполнитель формирует и направляет Заказчику электронный чек в соответствии с Федеральным законом № 422-ФЗ через приложение «Мой налог».</p>
+
+            <h3>3. Права и обязанности сторон</h3>
+            <p>3.1. Заказчик обязуется использовать Сервис исключительно в законных целях и соблюдать законодательство Российской Федерации.</p>
+            <p>3.2. Исполнитель обеспечивает круглосуточную работоспособность серверной инфраструктуры, за исключением времени проведения плановых профилактических работ.</p>
+        </div>
+    </section>
+
+    <section id="refund">
+        <h2>Процедура возврата средств и отказа от покупки</h2>
+        <div class="legal-box">
+            <h3>Условия и порядок возврата</h3>
+            <p>1. Заказчик вправе отказаться от исполнения договора и запросить возврат денежных средств до момента фактической активации доступа к Сервису в полном объеме.</p>
+            <p>2. В случае отказа от подписки после активации доступа возврат осуществляется за неиспользованный период оказания услуг (пропорционально количеству полных оставшихся дней подписки) за вычетом фактически понесенных Исполнителем расходов (комиссий платежных систем).</p>
+            <p>3. Если доступ к Сервису не был предоставлен по вине Исполнителя в течение 24 часов с момента оплаты, Заказчику возвращается 100% оплаченной суммы.</p>
+            <p>4. Для оформления возврата Заказчику необходимо направить обращение на адрес электронной почты службы поддержки: <strong>novasooo@mail.ru</strong>, указав дату и время платежа, сумму, идентификатор транзакции и причину возврата.</p>
+            <p>5. Срок рассмотрения заявки на возврат составляет до 3 (трех) рабочих дней. Возврат денежных средств осуществляется тем же способом, которым была произведена оплата, в срок от 3 до 10 рабочих дней в зависимости от регламента банка Заказчика.</p>
+        </div>
+    </section>
+</main>
+
+<footer id="contacts">
+    <div class="container footer-grid">
+        <div>
+            <h4>Реквизиты Исполнителя</h4>
+            <p>Самозанятый (плательщик НПД):</p>
+            <p>Коваль Сергей Васильевич</p>
+            <p>ИНН: 860322822220</p>
+        </div>
+        <div>
+            <h4>Техническая поддержка</h4>
+            <p>Email: <a href="mailto:novasooo@mail.ru" style="color: var(--accent);">novasooo@mail.ru</a></p>
+            <p>Время работы поддержки: ежедневно с 10:00 до 22:00 (МСК)</p>
+        </div>
+        <div>
+            <h4>Документы</h4>
+            <p><a href="#offer" style="color: var(--text-muted);">Публичная оферта</a></p>
+            <p><a href="#refund" style="color: var(--text-muted);">Политика возврата</a></p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
